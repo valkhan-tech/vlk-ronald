@@ -22,9 +22,14 @@
   position: absolute; inset: 0;
   &::after {
     content: ''; position: absolute; inset: 0;
+    // celular: o texto ocupa quase toda a altura, então o véu cobre até o topo
     background:
-      linear-gradient(to top, fade(@marinho-profundo, 92%) 0%, fade(@marinho-profundo, 55%) 38%, fade(@marinho-profundo, 10%) 70%, fade(@marinho-profundo, 35%) 100%),
-      linear-gradient(to right, fade(@marinho-profundo, 55%), transparent 65%);
+      linear-gradient(to top, fade(@marinho-profundo, 94%) 0%, fade(@marinho-profundo, 82%) 40%, fade(@marinho-profundo, 62%) 72%, fade(@marinho-profundo, 55%) 100%);
+    @media @{desktop} {
+      background:
+        linear-gradient(to top, fade(@marinho-profundo, 92%) 0%, fade(@marinho-profundo, 62%) 38%, fade(@marinho-profundo, 22%) 70%, fade(@marinho-profundo, 45%) 100%),
+        linear-gradient(to right, fade(@marinho-profundo, 75%) 0%, fade(@marinho-profundo, 45%) 45%, transparent 75%);
+    }
     pointer-events: none;
   }
 }
@@ -35,11 +40,14 @@
 @keyframes capa-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 .capa__conteudo {
   position: relative; z-index: 2; width: 100%;
+  // sombra suave para leitura sobre áreas claras da foto (céu, paredes)
+  .titulo-1, .capa__linha, .capitulo, .fatos, .preco { text-shadow: 0 1px 2px fade(#000, 45%), 0 2px 22px fade(@marinho-profundo, 70%); }
+  .realce { color: @ouro-claro; }
   max-width: @envelope; margin: 0 auto;
   padding: 8rem @gutter clamp(3rem, 8vh, 5.5rem);
   .titulo-1 { max-width: 13ch; margin-bottom: 1.25rem; }
 }
-.capa__linha { font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 34em; color: fade(@marfim, 88%); }
+.capa__linha { font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 34em; color: @marfim; }
 .capa__dados {
   display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 3rem;
   .fatos { margin: 1.75rem 0 1rem; }

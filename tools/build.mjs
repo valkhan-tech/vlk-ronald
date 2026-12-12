@@ -10,6 +10,8 @@ const SITE = join(ROOT, 'site');
 
 // ---------- utilidades ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// [trecho] nos títulos vira destaque dourado
+const realce = (s) => esc(s).replace(/\[(.+?)\]/g, '<span class="realce">$1</span>');
 const waLink = (msg) => `https://wa.me/${ronald.whatsapp}?text=${encodeURIComponent(msg)}`;
 const waMsgImovel = (im) => `Olá, Ronald! Vi o apartamento ${im.nomeCurto} (${im.bairro}, ${im.preco}) no seu site e gostaria de mais informações.`;
 const waMsgGeral = 'Olá, Ronald! Vi a sua seleção de imóveis no site e gostaria de conversar.';
@@ -202,8 +204,8 @@ ${header(base, { home: true })}
   <section class="capa" id="destaque" data-capitulo>
     <div class="capa__midia">${img(base, `${neo.pasta}/${neo.capa}`, `Varanda do apartamento ${neo.nomeCurto} com vista da cidade`, { eager: true, cls: 'capa__img' })}</div>
     <div class="capa__conteudo">
-      <p class="capitulo capitulo--claro revelar"><span>01</span>O destaque da seleção · ${esc(neo.bairro)}</p>
-      <h1 class="titulo-1 revelar">${esc(neo.titulo)}</h1>
+      <p class="capitulo capitulo--claro revelar"><span>01</span><em class="capitulo__texto">O destaque da seleção · <strong class="realce">${esc(neo.bairro)}</strong></em></p>
+      <h1 class="titulo-1 revelar">${realce(neo.titulo)}</h1>
       <p class="capa__linha revelar">${esc(neo.linha)}</p>
       <div class="capa__dados revelar">
         ${fatosLista(neo, 'fatos--claro')}
@@ -332,8 +334,8 @@ ${header(base, { home: false })}
   <section class="capa capa--imovel" id="inicio">
     <div class="capa__midia">${img(base, g(im.capa), todas.find(([n]) => n === im.capa)?.[1] || im.nomeCurto, { eager: true, cls: 'capa__img', gallery: 'todas' })}</div>
     <div class="capa__conteudo">
-      <p class="capitulo capitulo--claro revelar">${icon.pin} ${esc(im.localTexto)} · ${esc(im.regiao)}</p>
-      <h1 class="titulo-1 revelar">${esc(im.titulo)}</h1>
+      <p class="capitulo capitulo--claro revelar">${icon.pin} <em class="capitulo__texto"><strong class="realce">${esc(im.localTexto)}</strong> · ${esc(im.regiao)}</em></p>
+      <h1 class="titulo-1 revelar">${realce(im.titulo)}</h1>
       <p class="capa__linha revelar">${esc(im.linha)}</p>
       <div class="capa__dados revelar">
         ${fatosLista(im, 'fatos--claro')}

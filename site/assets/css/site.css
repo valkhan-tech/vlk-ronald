@@ -201,11 +201,17 @@ p + p {
 .capitulo svg {
   color: #C2934A;
 }
+.capitulo__texto {
+  font-style: normal;
+}
 .capitulo--claro {
-  color: rgba(245, 241, 232, 0.8);
+  color: rgba(245, 241, 232, 0.92);
 }
 .capitulo--claro span {
   color: #DDBB82;
+}
+.capitulo--claro strong {
+  font-weight: 700;
 }
 .credito {
   font-size: 0.82rem;
@@ -213,10 +219,10 @@ p + p {
   margin-top: 2rem;
 }
 sup.m2 {
-  font-size: 0.58em;
+  font-size: 0.55em;
   line-height: 0;
-  vertical-align: 0.62em;
-  margin-left: 0.04em;
+  vertical-align: 0.55em;
+  margin-left: 0.02em;
 }
 .botao {
   display: inline-flex;
@@ -486,7 +492,7 @@ a:focus-visible .trilho__nome {
   margin-top: 0.25rem;
 }
 .fatos--claro span {
-  color: rgba(245, 241, 232, 0.75);
+  color: rgba(245, 241, 232, 0.88);
 }
 .preco {
   font-family: 'Libre Caslon Display', 'Iowan Old Style', Georgia, serif;
@@ -883,8 +889,13 @@ a:focus-visible .trilho__nome {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(11, 17, 29, 0.92) 0%, rgba(11, 17, 29, 0.55) 38%, rgba(11, 17, 29, 0.1) 70%, rgba(11, 17, 29, 0.35) 100%), linear-gradient(to right, rgba(11, 17, 29, 0.55), transparent 65%);
+  background: linear-gradient(to top, rgba(11, 17, 29, 0.94) 0%, rgba(11, 17, 29, 0.82) 40%, rgba(11, 17, 29, 0.62) 72%, rgba(11, 17, 29, 0.55) 100%);
   pointer-events: none;
+}
+@media (min-width: 960px) {
+  .capa__midia::after {
+    background: linear-gradient(to top, rgba(11, 17, 29, 0.92) 0%, rgba(11, 17, 29, 0.62) 38%, rgba(11, 17, 29, 0.22) 70%, rgba(11, 17, 29, 0.45) 100%), linear-gradient(to right, rgba(11, 17, 29, 0.75) 0%, rgba(11, 17, 29, 0.45) 45%, transparent 75%);
+  }
 }
 .capa__img {
   width: 100%;
@@ -908,6 +919,16 @@ a:focus-visible .trilho__nome {
   margin: 0 auto;
   padding: 8rem clamp(1.25rem, 4vw, 3rem) clamp(3rem, 8vh, 5.5rem);
 }
+.capa__conteudo .titulo-1,
+.capa__conteudo .capa__linha,
+.capa__conteudo .capitulo,
+.capa__conteudo .fatos,
+.capa__conteudo .preco {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 22px rgba(11, 17, 29, 0.7);
+}
+.capa__conteudo .realce {
+  color: #DDBB82;
+}
 .capa__conteudo .titulo-1 {
   max-width: 13ch;
   margin-bottom: 1.25rem;
@@ -915,7 +936,7 @@ a:focus-visible .trilho__nome {
 .capa__linha {
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   max-width: 34em;
-  color: rgba(245, 241, 232, 0.88);
+  color: #F5F1E8;
 }
 .capa__dados {
   display: flex;
