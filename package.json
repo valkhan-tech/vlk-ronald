@@ -1,0 +1,29 @@
+{
+  "name": "site-ronald-bosco",
+  "version": "1.0.0",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "css": "lessc --math=parens-division src/less/main.less site/assets/css/site.css",
+    "html": "node tools/build.mjs",
+    "build": "npm run html && npm run css",
+    "serve": "npx --yes http-server site -p 8080 -c-1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/valkhan-tech/vlk-ronald.git"
+  },
+  "bugs": {
+    "url": "https://github.com/valkhan-tech/vlk-ronald/issues"
+  },
+  "homepage": "https://github.com/valkhan-tech/vlk-ronald#readme",
+  "description": "Protótipo do site de Ronald Bosco — Corretor de Imóveis",
+  "devDependencies": {
+    "@fontsource/libre-caslon-display": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "less": "^4.9.1"
+  },
+  "private": true,
+  "type": "module"
+}

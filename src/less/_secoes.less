@@ -1,0 +1,176 @@
+// ---------- estrutura ----------
+.envelope { max-width: @envelope; margin: 0 auto; padding: 0 @gutter; }
+.secao { padding: @secao-y 0; position: relative; }
+.secao--marfim { background: @marfim; }
+.secao--branco { background: @branco; }
+.secao--marinho {
+  background: @marinho; color: @marfim;
+  .sobretitulo, .capitulo span { color: @ouro-claro; }
+  .capitulo { color: fade(@marfim, 70%); }
+  .fatos span, .preco small { color: fade(@marfim, 70%); }
+}
+.secao__cabeca { max-width: 46rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.secao__cabeca--centro { margin-left: auto; margin-right: auto; text-align: center; .capitulo { justify-content: center; } }
+
+// ---------- capa ----------
+.capa {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  color: @marfim; background: @marinho-profundo; overflow: hidden;
+}
+.capa__midia {
+  position: absolute; inset: 0;
+  &::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, fade(@marinho-profundo, 92%) 0%, fade(@marinho-profundo, 55%) 38%, fade(@marinho-profundo, 10%) 70%, fade(@marinho-profundo, 35%) 100%),
+      linear-gradient(to right, fade(@marinho-profundo, 55%), transparent 65%);
+    pointer-events: none;
+  }
+}
+.capa__img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: capa-zoom 18s @ease both;
+}
+@keyframes capa-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.capa__conteudo {
+  position: relative; z-index: 2; width: 100%;
+  max-width: @envelope; margin: 0 auto;
+  padding: 8rem @gutter clamp(3rem, 8vh, 5.5rem);
+  .titulo-1 { max-width: 13ch; margin-bottom: 1.25rem; }
+}
+.capa__linha { font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 34em; color: fade(@marfim, 88%); }
+.capa__dados {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 3rem;
+  .fatos { margin: 1.75rem 0 1rem; }
+  .preco { margin: 0 0 1rem; }
+}
+.capa__acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.capa__rolar {
+  position: absolute; z-index: 2; right: @gutter; bottom: 2.5rem;
+  width: 1px; height: 4.5rem; background: fade(@marfim, 25%); overflow: hidden;
+  display: none; @media @{desktop} { display: block; }
+  span { position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: @ouro-claro; animation: rolar 2.2s @ease infinite; }
+}
+@keyframes rolar { to { top: 100%; } }
+.capa--imovel .capa__midia { cursor: zoom-in; }
+.capa__galeria {
+  position: absolute; z-index: 3; right: @gutter; top: 6.5rem;
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: fade(@marinho-profundo, 55%); color: @marfim; border: 1px solid fade(@marfim, 35%);
+  padding: .55rem 1rem; font-size: .8rem; letter-spacing: .06em; cursor: pointer; backdrop-filter: blur(6px); border-radius: @raio;
+  &:hover { background: @marfim; color: @marinho; }
+}
+
+// ---------- página principal: detalhe do destaque ----------
+.intro-destaque {
+  display: grid; gap: 3.5rem;
+  @media @{desktop} { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
+}
+.mosaico {
+  display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(5rem, 9vw, 7.5rem); gap: .8rem;
+  figure { position: relative; overflow: hidden; }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s @ease; }
+  figure:hover img { transform: scale(1.04); }
+  figcaption { position: absolute; left: .8rem; bottom: .6rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: @marfim; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  &__item--1 { grid-column: 1 / 7; grid-row: span 3; }
+  &__item--2 { grid-column: 1 / 4; grid-row: span 2; }
+  &__item--3 { grid-column: 4 / 7; grid-row: span 2; }
+  @media @{tablet} {
+    &__item--1 { grid-column: 1 / 5; grid-row: 1 / 5; }
+    &__item--2 { grid-column: 5 / 7; grid-row: 1 / 3; }
+    &__item--3 { grid-column: 5 / 7; grid-row: 3 / 5; }
+  }
+}
+
+// ---------- Ronald ----------
+.ronald {
+  display: grid; gap: 3rem; align-items: center;
+  @media @{desktop} { grid-template-columns: 5fr 7fr; gap: 6rem; }
+}
+.ronald__foto {
+  position: relative; max-width: 26rem; width: 85%; justify-self: center;
+  @media @{desktop} { width: 100%; }
+  &::before { content: ''; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border: 1px solid @ouro; }
+  img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: saturate(.92); }
+}
+.ronald__selos {
+  display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-top: 1.75rem;
+  li { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; position: relative; padding-left: 1rem;
+    &::before { content: ''; position: absolute; left: 0; top: .55em; width: .35rem; height: .35rem; background: @ouro; transform: rotate(45deg); }
+  }
+}
+.secao--marinho .ronald .link-seta { color: @marfim; }
+.ronald--compacto {
+  @media @{desktop} { grid-template-columns: 4fr 8fr; }
+  .ronald__foto { max-width: 20rem; }
+  .ronald__selos li { color: @tinta; }
+}
+
+// ---------- outros destaques ----------
+.destaque {
+  display: grid; gap: 2rem; align-items: center;
+  & + & { margin-top: clamp(5rem, 10vw, 8rem); }
+  @media @{desktop} {
+    grid-template-columns: 7fr 5fr; gap: 4.5rem;
+    &--inverso { grid-template-columns: 5fr 7fr; .destaque__midia { order: 2; } }
+  }
+}
+.destaque__midia {
+  display: block; overflow: hidden; position: relative;
+  img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 1.4s @ease; }
+  &:hover img { transform: scale(1.04); }
+}
+.destaque__num { font-family: @serif; font-size: 1.1rem; color: @ouro-texto; margin-bottom: .75rem; font-weight: 400; }
+.secao--marinho .destaque__num { color: @ouro-claro; }
+
+// ---------- processo ----------
+.processo {
+  display: grid; gap: 2.5rem; counter-reset: passo;
+  @media @{tablet} { grid-template-columns: repeat(2, 1fr); }
+  @media @{desktop} { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  li { border-top: 1px solid @linha-clara; padding-top: 1.5rem; position: relative;
+    &::before { content: ''; position: absolute; top: -1px; left: 0; width: 3rem; height: 1px; background: @ouro; }
+  }
+  h3 { font-family: @serif; font-weight: 400; font-size: 1.75rem; margin: .5rem 0 .6rem; }
+  p { color: @cinza; }
+  &__num { font-family: @serif; font-size: 1rem; color: @ouro-texto; font-weight: 400; }
+}
+
+// ---------- contato ----------
+.contato { background: linear-gradient(160deg, @marinho 0%, @marinho-profundo 100%); }
+.contato__grade { display: grid; gap: 3.5rem; @media @{desktop} { grid-template-columns: 5fr 6fr; gap: 5rem; } }
+.contato__canais {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-top: 2rem;
+  li:first-child { margin-bottom: .5rem; }
+}
+.contato__creci { margin-top: 2.5rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: fade(@marfim, 60%); }
+.contato__form {
+  background: fade(@marfim, 4%); border: 1px solid @linha-escura; padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+.contato__form-titulo { font-family: @serif; font-size: 2rem; line-height: 1.1; margin-bottom: 1.5rem; }
+
+// ---------- rodapé ----------
+.rodape {
+  background: @marinho-profundo; color: fade(@marfim, 80%); padding: 4rem 0 6.5rem;
+  @media @{desktop} { padding-bottom: 2.5rem; }
+  a { text-decoration: none; &:hover { color: @ouro-claro; } }
+}
+.rodape__inner {
+  max-width: @envelope; margin: 0 auto; padding: 0 @gutter;
+  display: grid; gap: 2.5rem;
+  @media @{desktop} { grid-template-columns: 1.3fr 1fr 1fr; }
+}
+.marca--rodape { color: @marfim; margin-bottom: 1rem; }
+.rodape__texto { font-size: .9rem; }
+.rodape__links, .rodape__imoveis { display: grid; gap: .7rem; font-size: .9rem;
+  a { display: inline-flex; align-items: center; gap: .6rem; }
+  svg { color: @ouro; }
+}
+.rodape__nota {
+  max-width: @envelope; margin: 3rem auto 0; padding: 1.5rem @gutter 0;
+  border-top: 1px solid @linha-escura; font-size: .76rem; color: fade(@marfim, 50%);
+}
+
+// títulos de capa mais longos nas páginas de imóvel
+.capa--imovel .capa__conteudo .titulo-1 { max-width: 17ch; font-size: clamp(2.5rem, 5.2vw, 4.7rem); }

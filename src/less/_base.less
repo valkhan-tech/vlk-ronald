@@ -1,0 +1,80 @@
+// ---------- fontes locais ----------
+.fonte(@familia; @arquivo; @peso; @estilo: normal) {
+  @font-face {
+    font-family: @familia;
+    src: url('../fonts/@{arquivo}.woff2') format('woff2');
+    font-weight: @peso;
+    font-style: @estilo;
+    font-display: swap;
+  }
+}
+.fonte('Libre Caslon Display'; 'libre-caslon-display-latin-400-normal'; 400);
+.fonte('Manrope'; 'manrope-latin-400-normal'; 400);
+.fonte('Manrope'; 'manrope-latin-500-normal'; 500);
+.fonte('Manrope'; 'manrope-latin-600-normal'; 600);
+.fonte('Manrope'; 'manrope-latin-700-normal'; 700);
+
+// ---------- reset ----------
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html.sem-rolagem { overflow: hidden; }
+body {
+  margin: 0;
+  font-family: @sans;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: @tinta;
+  background: @branco;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, dl, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+svg { width: 1.15em; height: 1.15em; flex: none; }
+:focus-visible { outline: 2px solid @ouro; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: @ouro; color: @marinho; padding: .6rem 1rem; text-decoration: none; font-weight: 600;
+  &:focus { top: 1rem; }
+}
+
+// ---------- tipografia ----------
+.titulo-1, .titulo-2, .titulo-3, .titulo-4 { font-family: @serif; font-weight: 400; letter-spacing: -0.01em; }
+.titulo-1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); line-height: 1; text-wrap: balance; }
+.titulo-2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.06; text-wrap: balance; margin-bottom: 1.25rem; }
+.titulo-3 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.1; margin-bottom: 1rem; display: block; }
+.titulo-4 { font-size: 1.6rem; line-height: 1.2; margin: 2.25rem 0 .75rem; }
+.texto-grande { font-size: clamp(1.06rem, 1.4vw, 1.22rem); line-height: 1.6; margin-bottom: 1.25rem; max-width: 38em; }
+p + p { margin-top: 1rem; }
+
+.sobretitulo {
+  display: block;
+  font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: @ouro-texto; margin-bottom: .9rem;
+}
+
+.capitulo {
+  display: flex; align-items: center; gap: .9rem;
+  font-size: .76rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: @cinza; margin-bottom: 1.5rem;
+  span {
+    font-family: @serif; font-size: 1.15rem; letter-spacing: 0; color: @ouro-texto; font-weight: 400;
+    display: inline-flex; align-items: center; gap: .9rem;
+    &::after { content: ''; width: 2.5rem; height: 1px; background: currentColor; opacity: .7; }
+  }
+  svg { color: @ouro; }
+}
+.capitulo--claro { color: fade(@marfim, 80%); span { color: @ouro-claro; } }
+
+.credito { font-size: .82rem; color: @cinza; margin-top: 2rem; }
+
+sup.m2 { font-size: .58em; line-height: 0; vertical-align: .62em; margin-left: .04em; }
